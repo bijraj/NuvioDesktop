@@ -3,6 +3,9 @@ name: Watch Party Windows
 on:
   push:
     branches: [watch-party]
+    paths-ignore:
+      - .github/workflows/watch-party-linux.yml
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:
