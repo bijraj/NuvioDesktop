@@ -94,11 +94,11 @@ jobs:
             exit 1
           fi
 
-          # Keep the jpackage launcher config small on systems with short pipes.
+          # ReleaseImage has already merged all dependencies into one launcher JAR.
           cfg="$app_root/lib/app/Nuvio.cfg"
-          grep -q '^app.classpath=' "$cfg"
-          awk '/^app[.]classpath=/ { if (!seen++) print "app.classpath=$APPDIR/*"; next } 1' "$cfg" > "$cfg.new"
-          mv "$cfg.new" "$cfg"
+          grep -Fxq 'app.classpath=$APPDIR/Nuvio-app.jar' "$cfg"
+          jar tf "$app_root/lib/app/Nuvio-app.jar" > "$RUNNER_TEMP/classes.list"
+          grep -Fxq 'com/nuvio/app/features/party/PartyServerPolicyKt.class' "$RUNNER_TEMP/classes.list"
           mkdir -p flatpak
           cp ./scripts/linux/nuvio-launcher.sh flatpak/nuvio-launcher.sh
           cp ./scripts/linux/linux-shortcut-definition.sh flatpak/linux-shortcut-definition.sh
