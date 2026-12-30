@@ -12,6 +12,19 @@
 
 </div>
 
+## Watch Party fork
+
+Download the [Linux Flatpak or DEB](https://github.com/bijraj/NuvioDesktop/actions/workflows/watch-party-linux.yml) or the [Windows portable ZIP](https://github.com/bijraj/NuvioDesktop/actions/workflows/watch-party-windows.yml). Both target x86-64. The Linux packages use the upstream application identity. On Windows, extract the whole ZIP before running `Nuvio.exe`. Existing desktop profiles may be reused.
+
+Sign in to GitHub and open a successful **watch-party** run. Its **Artifacts** section contains the builds from this fork. The release links elsewhere in this README lead to upstream Nuvio.
+
+1. On the sign-in screen, select **⋮ → Connect to custom server** and review the server address. Use the same trusted server on every device. Switching servers signs you out of the current account.
+2. Sign in with separate accounts for independent viewers. Start an add-on video in the built-in player, then choose **Watch party → Start watch party**.
+3. Open **Settings → Watch party** on the other device, enter the six-character code and select a matching source. Each viewer normally plays their own copy. Leave **Share my stream** off for private sources.
+4. Try play, pause and seek, then end the room from the host.
+
+The server must advertise `capabilities.watch_party` at `/.well-known/nuvio` and provide the party RPCs and private realtime channels. After a server upgrade, reopen the app to refresh support. This fork verifies the same backend address and public key before enabling previously hidden controls. It also avoids resending another member’s playback changes and filters URL-shaped add-on IDs from room metadata.
+
 ## Get Nuvio Desktop
 
 Download the latest build from [GitHub Releases](https://github.com/NuvioMedia/NuvioDesktop/releases/latest).
