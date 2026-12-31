@@ -28,6 +28,8 @@ concurrency:
 
 jobs:
   update:
+    # Cross-platform Watch Party tags use a date, not the IPA's marketing version.
+    if: github.event_name != 'release' || !startsWith(github.event.release.tag_name, 'watch-party-')
     name: Update sideload sources
     runs-on: ubuntu-latest
     env:
